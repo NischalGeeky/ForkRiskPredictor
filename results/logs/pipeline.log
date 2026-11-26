@@ -1,0 +1,65 @@
+100/4170 simulation runs
+200/4170 simulation runs
+300/4170 simulation runs
+400/4170 simulation runs
+500/4170 simulation runs
+600/4170 simulation runs
+700/4170 simulation runs
+800/4170 simulation runs
+900/4170 simulation runs
+1000/4170 simulation runs
+1100/4170 simulation runs
+1200/4170 simulation runs
+1300/4170 simulation runs
+1400/4170 simulation runs
+1500/4170 simulation runs
+1600/4170 simulation runs
+1700/4170 simulation runs
+1800/4170 simulation runs
+1900/4170 simulation runs
+2000/4170 simulation runs
+2100/4170 simulation runs
+2200/4170 simulation runs
+2300/4170 simulation runs
+2400/4170 simulation runs
+2500/4170 simulation runs
+2600/4170 simulation runs
+2700/4170 simulation runs
+2800/4170 simulation runs
+2900/4170 simulation runs
+3000/4170 simulation runs
+3100/4170 simulation runs
+3200/4170 simulation runs
+3300/4170 simulation runs
+3400/4170 simulation runs
+3500/4170 simulation runs
+3600/4170 simulation runs
+3700/4170 simulation runs
+3800/4170 simulation runs
+3900/4170 simulation runs
+4000/4170 simulation runs
+4100/4170 simulation runs
+4170/4170 simulation runs
+ML unified instability 6s: Gradient boosting, AP=0.742
+ML specialist_nakamoto instability 6s: Logistic regression, AP=0.534
+ML leave_out_nakamoto instability 6s: Gradient boosting, AP=0.575
+ML specialist_pbft instability 6s: Gradient boosting, AP=0.876
+ML leave_out_pbft instability 6s: Gradient boosting, AP=0.805
+ML specialist_pos instability 6s: Logistic regression, AP=0.618
+ML leave_out_pos instability 6s: Gradient boosting, AP=0.560
+ML specialist_pow instability 6s: Logistic regression, AP=0.619
+ML leave_out_pow instability 6s: Gradient boosting, AP=0.556
+ML specialist_tendermint instability 6s: Gradient boosting, AP=0.895
+ML leave_out_tendermint instability 6s: Gradient boosting, AP=0.869
+ML horizon instability 3s: Gradient boosting, AP=0.836
+ML horizon instability 12s: Gradient boosting, AP=0.690
+ML target delay 6s: Gradient boosting, AP=0.996
+ML target fork 6s: Gradient boosting, AP=0.797
+ML target reorg 6s: Gradient boosting, AP=0.828
+ML target stall 6s: Gradient boosting, AP=0.951
+ML ablation_no_identity instability 6s: Gradient boosting, AP=0.742
+ML ablation_state_only instability 6s: Gradient boosting, AP=0.717
+ML ablation_no_gap instability 6s: Gradient boosting, AP=0.692
+ML learning_4 instability 6s: Gradient boosting, AP=0.721
+ML learning_9 instability 6s: Gradient boosting, AP=0.735
+ML learning_18 instability 6s: Gradient boosting, AP=0.756

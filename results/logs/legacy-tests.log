@@ -1,0 +1,38 @@
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading gonum.org/v1/plot v0.17.0
+go: downloading golang.org/x/image v0.30.0
+go: downloading git.sr.ht/~sbinet/gg v0.7.0
+go: downloading codeberg.org/go-pdf/fpdf v0.11.1
+go: downloading codeberg.org/go-fonts/liberation v0.5.0
+go: downloading github.com/ajstarks/svgo v0.0.0-20211024235047-1546f124cd8b
+go: downloading codeberg.org/go-latex/latex v0.2.0
+go: downloading github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0
+go: downloading golang.org/x/text v0.28.0
+?   	github.com/pranav-k/forkrisk/cmd/dashboard	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/dataset	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/demo	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/drift	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/evaluate	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/experiment	[no test files]
+ok  	github.com/pranav-k/forkrisk/cmd/labelaudit	0.008s
+?   	github.com/pranav-k/forkrisk/cmd/metrics	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/predict	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/report	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/sensitivity	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/simulate	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/split	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/train	[no test files]
+?   	github.com/pranav-k/forkrisk/cmd/verify_audit	[no test files]
+ok  	github.com/pranav-k/forkrisk/internal/config	0.009s
+ok  	github.com/pranav-k/forkrisk/internal/dashboard	0.100s
+ok  	github.com/pranav-k/forkrisk/internal/engine	0.072s
+ok  	github.com/pranav-k/forkrisk/internal/features	0.443s
+ok  	github.com/pranav-k/forkrisk/internal/fork	0.009s
+ok  	github.com/pranav-k/forkrisk/internal/logstore	0.004s
+ok  	github.com/pranav-k/forkrisk/internal/metrics	0.010s
+ok  	github.com/pranav-k/forkrisk/internal/ml	0.018s
+ok  	github.com/pranav-k/forkrisk/internal/ml/drift	0.010s
+?   	github.com/pranav-k/forkrisk/internal/network	[no test files]
+ok  	github.com/pranav-k/forkrisk/internal/node	0.002s
+ok  	github.com/pranav-k/forkrisk/internal/viz	0.276s
+ok  	github.com/pranav-k/forkrisk/tests	0.099s

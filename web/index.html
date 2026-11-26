@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101613">
+  <title>ForkRisk | Simulation Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/chain.js"></script>
+  <script defer src="/replay-tools.js"></script>
+  <script defer src="/recordings.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>ForkRisk</strong><small>Simulation dashboard</small></span>
+      </a>
+      <nav aria-label="Workspace">
+        <button type="button" data-view="overview"><span aria-hidden="true">&#8862;</span>Overview</button>
+        <button type="button" data-view="replay"><span aria-hidden="true">&#9655;</span>Node replay</button>
+        <button type="button" data-view="logs"><span aria-hidden="true">&#9776;</span>Event logs</button>
+        <button type="button" data-view="timeline"><span aria-hidden="true">&#8936;</span>Fork timeline</button>
+        <button type="button" data-view="run"><span aria-hidden="true">&#9678;</span>Run details</button>
+        <button type="button" data-view="models"><span aria-hidden="true">&#9641;</span>Model evaluation</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <p class="connection" id="connection" role="status">Connecting to API</p>
+        <small id="engine-version">Simulation engine</small>
+      </div>
+    </aside>
+
+    <main id="workspace" tabindex="-1">
+      <header class="toolbar">
+        <label for="run-select">Simulation run</label>
+        <select id="run-select" disabled><option>Loading runs...</option></select>
+        <button type="button" id="refresh">Refresh</button>
+      </header>
+
+      <section id="view-overview" aria-labelledby="overview-heading">
+        <div class="hero">
+          <div>
+            <h1 id="overview-heading">Experiment overview</h1>
+            <p>Explore how network delays, node churn, and block timing affect blockchain consensus.</p>
+            <button type="button" class="primary" data-open="replay">Open node replay <span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <div class="hero-diagram" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b>
+          </div>
+        </div>
+        <div class="metrics">
+          <article><span>Experiment runs</span><strong id="metric-runs">&mdash;</strong><small id="metric-scenarios">Across the scenario matrix</small></article>
+          <article><span>Runs with recordings</span><strong id="metric-recordings">&mdash;</strong><small>Available for replay and inspection</small></article>
+          <article><span>Logistic regression ROC-AUC</span><strong id="metric-auc">&mdash;</strong><small id="metric-auc-scope">Production evaluation</small></article>
+          <article><span>Drift detection</span><strong id="metric-drift">&mdash;</strong><small id="metric-drift-detail">Transition detection rate</small></article>
+        </div>
+        <article class="panel">
+          <div class="panel-heading">
+            <div><h2>Scenario comparison</h2><p>Aggregate results across simulation seeds.</p></div>
+            <label>Metric <select id="scenario-metric">
+              <option value="fork_rate_mean">Fork rate</option><option value="stale_rate_mean">Stale block rate</option>
+              <option value="prop_delay_mean">Mean propagation delay</option><option value="prop_delay_p95">P95 propagation delay</option>
+              <option value="goodput_mean">Finalized goodput</option><option value="node_consistency_mean">Node consistency</option>
+            </select></label>
+          </div>
+          <div id="scenario-chart" class="scenario-chart"></div>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Scenario</th><th>Runs</th><th>Fork rate</th><th>Stale rate</th><th>Mean delay</th><th>P95 delay</th><th>Goodput</th><th>Consistency</th></tr></thead>
+            <tbody id="scenario-rows"></tbody>
+          </table></div>
+          <p class="status" id="scenario-status" role="status">Loading scenario summary...</p>
+        </article>
+      </section>
+
+      <section id="view-replay" hidden aria-labelledby="replay-heading">
+        <div class="page-heading"><h1 id="replay-heading">Node replay</h1><p>Watch blocks link to their parents and see what the model forecast before a competing branch appeared.</p></div>
+        <div class="chain-layout">
+          <article class="panel chain-panel">
+            <div class="panel-heading"><div><h2>Block creation</h2><p>Each card shows the node that proposed the block.</p></div><span class="chain-state" id="chain-state">Ready</span></div>
+            <div class="chain-scroll" id="chain-scroll" tabindex="0" aria-label="Recent proposed blocks and their branches">
+              <div id="chain-track" class="chain-track"></div>
+            </div>
+            <div class="legend"><span><i class="dot online"></i>First branch</span><span><i class="dot fork-dot"></i>Competing branch</span></div>
+          </article>
+          <article class="panel forecast-panel">
+            <div class="panel-heading"><div><h2>Fork forecast</h2><p>Compare trained models at the same block height.</p></div></div>
+            <div id="chain-forecast"><p class="status">Play a recorded run to see forecasts.</p></div>
+          </article>
+        </div>
+        <article class="panel transport">
+          <div class="transport-actions">
+            <button type="button" id="replay-reset" title="Restart replay">Restart</button>
+            <button type="button" id="replay-prev" aria-label="Previous event">&larr;</button>
+            <button type="button" class="primary" id="replay-play">Play</button>
+            <button type="button" id="replay-next" aria-label="Next event">&rarr;</button>
+            <label>Playback <select id="replay-mode"><option value="blocks">Blocks</option><option value="events">All events</option></select></label>
+            <label>Speed <select id="replay-speed"><option value="1">1&times;</option><option value="2">2&times;</option><option value="4">4&times;</option></select></label>
+            <button type="button" id="replay-copy">Copy position link</button>
+            <form id="replay-seek-form">
+              <label for="replay-seek">Event</label><input id="replay-seek" type="number" min="0" step="1" value="0" required>
+              <button type="submit" id="replay-go">Go</button>
+            </form>
+          </div>
+          <input type="range" id="replay-progress" min="0" max="0" value="0" aria-label="Replay event position">
+          <div class="transport-caption"><span id="replay-position">Event 0</span><span id="replay-clock">0.000 s</span></div>
+          <p class="status" id="replay-status" role="status"></p>
+          <p class="status" id="replay-copy-status" role="status"></p>
+          <input id="replay-share-url" type="url" aria-label="Replay position link" readonly hidden>
+        </article>
+        <article class="panel">
+          <div class="panel-heading">
+            <div><h2>Recorded forks</h2><p>Jump to a competing branch in this run.</p></div>
+            <div class="fork-actions">
+              <button type="button" id="fork-prev">Previous fork</button>
+              <button type="button" id="fork-next">Next fork</button>
+            </div>
+          </div>
+          <p class="status" id="fork-index-status" role="status"></p>
+          <div id="fork-markers" class="fork-markers"></div>
+        </article>
+        <div class="replay-layout">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Network activity</h2><p>Use All events to follow individual block transmissions.</p></div></div>
+            <div id="network-map" class="network-map"></div>
+            <div class="legend"><span><i class="dot online"></i>Observed</span><span><i class="dot offline"></i>Offline</span><span><i class="dot"></i>Unrecorded</span></div>
+          </article>
+          <article class="panel replay-detail">
+            <div class="panel-heading"><h2>Current event</h2></div>
+            <div id="replay-event"><p class="status">Select a recorded run.</p></div>
+            <button type="button" id="trace-block" class="text-button" disabled>Trace this block &rarr;</button>
+            <button type="button" class="text-button" data-open="logs">Browse event logs &rarr;</button>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Node state</h2><p>Last recorded chain tip and availability at the selected event.</p></div></div>
+          <div id="node-cards" class="node-cards"></div>
+        </article>
+      </section>
+
+      <section id="view-logs" hidden aria-labelledby="logs-heading">
+        <div class="page-heading"><h1 id="logs-heading">Event logs</h1><p>Search recorded events and inspect their original JSON fields.</p></div>
+        <article class="panel">
+          <form id="log-filters" class="filters">
+            <label>Search JSON<input id="log-query" type="search" placeholder="Hash, reason, or field" maxlength="200"></label>
+            <label>Event type <select id="log-type">
+              <option value="">All event types</option><option>BlockPropose</option><option>BlockGossip</option>
+              <option>BlockArrive</option><option>TipUpdate</option><option>BlockOrphan</option>
+              <option>BlockReject</option><option>ChurnToggle</option><option>ConfigChange</option>
+            </select></label>
+            <label>Participant<input id="log-node" type="search" placeholder="e.g. N4" maxlength="50"></label>
+            <button type="submit" class="primary">Apply filters</button>
+            <button type="reset">Clear</button>
+          </form>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Event</th><th>Sim. time</th><th>Type</th><th>Node</th><th>Details</th><th>Actions</th></tr></thead>
+            <tbody id="log-rows"></tbody>
+          </table></div>
+          <div class="pagination"><p class="status" id="log-status" role="status"></p><button type="button" id="log-prev">Previous</button><button type="button" id="log-next">Next</button></div>
+        </article>
+        <dialog id="log-dialog"><div class="dialog-heading"><h2 id="log-dialog-title">Event JSON</h2><form method="dialog"><button>Close</button></form></div><pre id="log-json"></pre></dialog>
+      </section>
+
+      <section id="view-timeline" hidden aria-labelledby="timeline-heading">
+        <div class="page-heading"><h1 id="timeline-heading">Fork timeline</h1><p>Review competing branches, reorganizations, and other consensus events.</p></div>
+        <article class="panel">
+          <form class="filters" id="timeline-filter">
+            <label>From proposal<input id="timeline-proposal" type="number" value="0" min="0" step="1" required></label>
+            <button type="submit" class="primary">Apply</button>
+          </form>
+          <div class="table-scroll"><table><thead><tr><th>Sim. time</th><th>Proposal</th><th>Event</th><th>Node</th><th>Details</th></tr></thead><tbody id="timeline-rows"></tbody></table></div>
+          <div class="pagination"><p class="status" id="timeline-status" role="status"></p><button type="button" id="timeline-prev">Previous</button><button type="button" id="timeline-next">Next</button></div>
+        </article>
+      </section>
+
+      <section id="view-run" hidden aria-labelledby="run-heading">
+        <div class="page-heading"><h1 id="run-heading">Run details</h1><p id="run-status" role="status">Select a simulation run.</p></div>
+        <div class="two-columns">
+          <article class="panel"><div class="panel-heading"><h2>Configuration</h2></div><dl id="run-config" class="data-list"></dl></article>
+          <article class="panel"><div class="panel-heading"><h2>Post-settlement metrics</h2></div><dl id="run-metrics" class="data-list"></dl></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><h2>Final node snapshot</h2></div><p class="status" id="snapshot-status" role="status"></p><div class="node-cards" id="snapshot-cards"></div></article>
+      </section>
+
+      <section id="view-models" hidden aria-labelledby="models-heading">
+        <div class="page-heading"><h1 id="models-heading">Model evaluation</h1><p>Compare fork forecasts across evaluation scopes and prediction horizons.</p></div>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Model benchmark</h2><p id="model-status" role="status"></p></div><label>Scope <select id="model-scope"></select></label></div>
+          <div class="table-scroll"><table><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th><th>Precision</th><th>Recall</th><th>Brier</th></tr></thead><tbody id="model-rows"></tbody></table></div>
+          <dl class="data-list" id="model-confusion"></dl>
+        </article>
+        <div class="two-columns">
+          <article class="panel">
+            <div class="panel-heading"><h2>Forecast horizon</h2></div>
+            <div class="table-scroll"><table><thead><tr><th>Blocks</th><th>Prevalence</th><th>LR ROC-AUC</th><th>RF ROC-AUC</th></tr></thead><tbody id="sensitivity-rows"></tbody></table></div>
+            <p class="status" id="sensitivity-status" role="status"></p>
+          </article>
+          <article class="panel"><div class="panel-heading"><h2>Drift detection</h2></div><dl class="data-list" id="drift-details"></dl></article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

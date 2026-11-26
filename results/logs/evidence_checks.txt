@@ -1,0 +1,5 @@
+4170 standard runs, 139 applicable settings, 30 seeds per setting.
+417 end-to-end quick runs. All standard checkpoint source digests validated on load.
+Original production baseline logs match all 30 archived SHA-256 values.
+No simulated conflicting BFT certificates were observed.
+All 64 figures have PDF, SVG, CSV and 600 DPI PNG exports.

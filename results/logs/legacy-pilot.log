@@ -1,0 +1,48 @@
+╔════════════════════════════════════════════════╗
+║  ForkRisk — Simulate + Metrics (Milestone 2)  ║
+╚════════════════════════════════════════════════╝
+Scenario  : baseline
+Seed      : 1
+Run ID    : baseline_seed1_1795686041
+Log file  : outputs/runs/baseline_seed1_1795686041/events.jsonl
+CSV out   : results/raw_data/legacy_pilot_seed1.csv
+
+Simulation complete
+  Blocks proposed   : 299
+  Events processed  : 11852
+  Sim duration      : 300.072s
+  Settled duration  : 309.449s
+  Divergent tips    : 4
+  Errors            : 0
+
+Node tip heights:
+  N0     → height 202
+  N1     → height 202
+  N2     → height 139
+  N3     → height 202
+  N4     → height 108
+  N5     → height 202
+  N6     → height 202
+  N7     → height 36
+  N8     → height 56
+  N9     → height 202
+
+Run-level metrics
+  Total blocks      : 299
+  Fork episodes     : 3
+  Fork rate         : 0.010033
+  Stale blocks      : 97
+  Stale rate        : 0.324415
+  Reorg count       : 3
+  Mean reorg depth  : 1.0000
+  Max reorg depth   : 1
+  Prop time mean    : 0.4897s
+  Prop time P95     : 0.6401s
+  Conf latency mean : 19.5914s
+  Raw TPS           : 9.7237
+  Goodput           : 6.5568 tx/s
+  Node view consist.: 0.627759
+  Peer availability : 0.992695
+
+Row appended to: results/raw_data/legacy_pilot_seed1.csv
+Log SHA-256: 0617bd60d75fa3e7eed0dd1fcbf94a3c88afd2350d9f754b5342c1a1727855c7

@@ -1,0 +1,15 @@
+test_censoring_and_no_future_feature_use (test_research.PredictionTests.test_censoring_and_no_future_feature_use) ... ok
+test_group_disjoint_and_complete (test_research.PredictionTests.test_group_disjoint_and_complete) ... ok
+test_accounting_and_reproducibility (test_research.SimulationTests.test_accounting_and_reproducibility) ... ok
+test_atomic_checkpoint_and_reuse (test_research.SimulationTests.test_atomic_checkpoint_and_reuse) ... ok
+test_bft_quorum_and_phases (test_research.SimulationTests.test_bft_quorum_and_phases) ... ok
+test_faults_stall_or_recover (test_research.SimulationTests.test_faults_stall_or_recover) ... ok
+test_partition_and_recovery (test_research.SimulationTests.test_partition_and_recovery) ... ok
+test_pow_competing_blocks_and_orphan_validation (test_research.SimulationTests.test_pow_competing_blocks_and_orphan_validation) ... ok
+test_tendermint_rejects_proposal_conflicting_with_lock (test_research.SimulationTests.test_tendermint_rejects_proposal_conflicting_with_lock) ... ok
+test_trace_independence_from_protocol (test_research.SimulationTests.test_trace_independence_from_protocol) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.536s
+
+OK

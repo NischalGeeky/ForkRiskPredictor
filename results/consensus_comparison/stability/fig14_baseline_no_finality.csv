@@ -1,0 +1,6 @@
+protocol,scenario,level,metric,n,mean,median,sd,q1,q3,low,high
+nakamoto,baseline,0,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+pow,baseline,0,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+pos,baseline,0,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+pbft,baseline,0,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+tendermint,baseline,0,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0

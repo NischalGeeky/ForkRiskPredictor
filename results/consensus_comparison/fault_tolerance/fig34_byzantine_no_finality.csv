@@ -1,0 +1,16 @@
+scenario,level,protocol,metric,n,mean,median,sd,q1,q3,low,high
+baseline,0,nakamoto,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+baseline,0,pbft,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+baseline,0,pos,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+baseline,0,pow,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+baseline,0,tendermint,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,1,nakamoto,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,1,pbft,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,1,pos,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,1,pow,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,1,tendermint,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,2,nakamoto,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,2,pbft,no_finality,30,1.0,1.0,0.0,1.0,1.0,1.0,1.0
+byzantine,2,pos,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,2,pow,no_finality,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+byzantine,2,tendermint,no_finality,30,1.0,1.0,0.0,1.0,1.0,1.0,1.0
